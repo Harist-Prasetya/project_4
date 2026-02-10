@@ -1,0 +1,27 @@
+.app-wrapper {
+  position: relative;
+  min-height: 100vh;
+}
+
+.formula-bg {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  opacity: 0.3;
+  font-family: serif;
+  font-style: italic;
+  pointer-events: none;
+}
+/* Kill scrollbars */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE / Edge */
+}
+

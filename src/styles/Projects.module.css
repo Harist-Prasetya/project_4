@@ -1,0 +1,199 @@
+/* ---------------- WRAPPER ---------------- */
+.wrapper {
+  padding: 60px 5%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* SCAN LINE */
+.scanLine {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 15px var(--primary-math);
+  animation: scan 4s linear infinite;
+  z-index: 5;
+}
+
+/* COORDINATE SYSTEM */
+.coordinateSystem {
+  position: relative;
+  height: 60vh;
+  border-left: 2px solid rgba(255,255,255,0.2);
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  margin-top: 50px;
+}
+
+/* POINTS */
+.pointWrapper {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--y);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pulseNode {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+.label {
+  font-size: 0.7rem;
+  margin-top: 5px;
+  font-family: monospace;
+}
+
+/* DATA CARD */
+.activeDetail {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .coordinateSystem { display: none; }
+  .mobileList { display: flex; flex-direction: column; gap: 20px; }
+}
+
+@media (min-width: 769px) {
+  .mobileList { display: none; }
+}
+
+/* VERTICAL / HORIZONTAL LABELS */
+.yAxis { position: absolute; left: -40px; top: 50%; transform: rotate(-90deg); font-size: 0.8rem; }
+.xAxis { position: absolute; bottom: -30px; left: 50%; font-size: 0.8rem; }
+
+/* PULSE ANIMATION */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.7; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Header needs to adjust for mobile */
+.headerArea {
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.headerArea h1 {
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  color: var(--primary-math);
+  margin: 0;
+}
+
+/* The "Radar" Scan Effect */
+.scanLine {
+  position: fixed; /* Fixed is better for full-page feel */
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 15px var(--primary-math);
+  animation: scan 6s linear infinite;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* --- Desktop Layout --- */
+@media (min-width: 769px) {
+  .coordinateSystem {
+    position: relative;
+    height: 70vh;
+    border-left: 2px solid rgba(255,255,255,0.1);
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    margin: 40px auto;
+    width: 90%;
+    display: block;
+  }
+
+  .mobileList {
+    display: none;
+  }
+
+  .activeDetail {
+    position: fixed; /* Tracks mouse cursor globally */
+    pointer-events: none; /* Allows clicking through to points */
+    z-index: 50;
+  }
+
+  .pointWrapper {
+    position: absolute;
+    left: var(--x);
+    bottom: var(--y);
+    cursor: pointer;
+    transform: translate(-50%, 50%); /* Centers the point on the coordinate */
+  }
+}
+
+/* --- Mobile Layout --- */
+@media (max-width: 768px) {
+  .coordinateSystem {
+    display: none; /* Hide the complex graph on small screens */
+  }
+
+  .mobileList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 100px; /* Space for the bottom floating nav */
+  }
+
+  .mobileCard {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid var(--primary-math);
+    padding: 20px;
+    border-top: 1px solid rgba(0, 212, 255, 0.1);
+    border-right: 1px solid rgba(0, 212, 255, 0.1);
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  }
+
+  .mobileCard h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2rem;
+    color: #fff;
+  }
+
+  .mobileCard code {
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+    opacity: 0.8;
+  }
+
+  .mobileCard p {
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.4;
+    margin: 0;
+  }
+}
+
+/* Shared Decorations */
+.pulseNode {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.label {
+  font-size: 0.65rem;
+  margin-top: 8px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.yAxis { position: absolute; left: -50px; top: 50%; transform: rotate(-90deg); font-size: 0.7rem; opacity: 0.4; }
+.xAxis { position: absolute; bottom: -30px; left: 50%; font-size: 0.7rem; opacity: 0.4; }
+
+@keyframes scan {
+  0% { transform: translateY(0vh); }
+  100% { transform: translateY(100vh); }
+}

@@ -1,0 +1,183 @@
+.container {
+  padding: 100px 5vw;
+  min-height: 100vh;
+  box-sizing: border-box;
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.label {
+  color: var(--primary-math);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+}
+
+.title {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: var(--primary-math);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(0, 212, 255, 0.15),
+    transparent
+  );
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.card:hover::before {
+  opacity: 1;
+  transform: translateX(100%);
+  transition: transform 0.8s ease;
+}
+
+.cardHeader {
+  font-size: 0.8rem;
+  color: var(--primary-math);
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  padding-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.card:hover .cardHeader {
+  text-shadow:
+    0 0 6px rgba(0, 212, 255, 0.6);
+}
+
+/* Grid Logic for Responsiveness */
+.profile { grid-column: span 2; }
+.graphCard { grid-column: span 2; }
+.skills { grid-column: span 3; }
+.observation { grid-column: span 1; }
+
+@media (max-width: 900px) {
+  .profile, .graphCard, .skills, .observation {
+    grid-column: span 4;
+  }
+}
+
+.skillList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.skillList li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skillList li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--primary-math);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.skillList li:hover::after {
+  transform: scaleX(1);
+}
+
+.skillList span {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.visualizer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bellCurve {
+  width: 100%;
+  max-width: 250px;
+  filter: drop-shadow(0 0 10px var(--primary-math));
+}
+
+.bellCurve path {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: drawCurve 2s ease forwards;
+  transition: d 0.08s linear;
+  filter: drop-shadow(0 0 12px var(--primary-math));
+}
+
+@keyframes drawCurve {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bellCurve line {
+  animation: pulseLine 2s infinite ease-in-out;
+}
+
+@keyframes pulseLine {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.axisLabel {
+  font-size: 0.6rem;
+  margin-top: 10px;
+  opacity: 0.5;
+}

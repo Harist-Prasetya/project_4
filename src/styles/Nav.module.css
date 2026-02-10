@@ -1,0 +1,40 @@
+.navContainer {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.node {
+  position: absolute;
+  pointer-events: all;
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid var(--primary-math);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--primary-math);
+  font-size: 1.5rem;
+  transition: 0.3s all ease;
+  backdrop-filter: blur(5px);
+}
+
+.node:hover {
+  background: var(--primary-math);
+  color: black;
+  box-shadow: 0 0 20px var(--primary-math);
+}
+
+/* Responsive Positioning */
+.homeNode { top: 20px; left: 20px; }
+.projectNode { bottom: 20px; right: 20px; }
+.aboutNode { top: 20px; right: 20px; }
+
+@media (max-width: 768px) {
+  .node { width: 45px; height: 45px; font-size: 1.2rem; }
+}

@@ -1,0 +1,41 @@
+.card {
+  background: #0f172a;
+  border: 1px solid var(--primary-math);
+  width: 250px;
+  padding: 15px;
+  box-shadow: 10px 10px 0px rgba(0, 212, 255, 0.1);
+  animation: slideUp 0.3s ease-out;
+}
+
+.topBar {
+  background: var(--primary-math);
+  color: black;
+  font-size: 0.6rem;
+  padding: 2px 5px;
+  margin-bottom: 10px;
+}
+
+.tag {
+  color: #888;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.btn {
+  background: none;
+  border: 1px solid var(--primary-math);
+  color: var(--primary-math);
+  font-size: 0.7rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: var(--primary-math);
+  color: black;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
